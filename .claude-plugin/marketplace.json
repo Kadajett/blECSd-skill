@@ -1,0 +1,104 @@
+{
+  "name": "blecsd-skills",
+  "description": "blecsd agent skills",
+  "owner": {
+    "name": "Jeremy Stover",
+    "email": "jeremy.ryan.stover@gmail.com"
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Claude Code marketplace of skills by blecsd"
+  },
+  "plugins": [
+    {
+      "name": "blecsd-3d-skill",
+      "description": "Render 3D graphics in the terminal with @blecsd/3d. Covers software rasterizer, 3D math (vec3/mat4), multiple backends (braille/sixel/kitty), OBJ loading, scene graphs, and camera systems.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jeremy Stover",
+        "email": "jeremy.ryan.stover@gmail.com"
+      },
+      "source": "./skills/blecsd-3d",
+      "homepage": "https://github.com/Kadajett/blECSd",
+      "repository": "https://github.com/blecsd/agent-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": "blecsd, 3d, rendering, rasterizer, terminal, graphics"
+    },
+    {
+      "name": "blecsd-ai-skill",
+      "description": "Build AI/LLM terminal interfaces with @blecsd/ai. Covers streaming conversation UIs, markdown rendering, token tracking, tool call visualization, and agent workflow displays.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jeremy Stover",
+        "email": "jeremy.ryan.stover@gmail.com"
+      },
+      "source": "./skills/blecsd-ai",
+      "homepage": "https://github.com/Kadajett/blECSd",
+      "repository": "https://github.com/blecsd/agent-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": "blecsd, ai, llm, streaming, conversation, terminal"
+    },
+    {
+      "name": "blecsd-audio-skill",
+      "description": "Add audio to blECSd terminal apps with @blecsd/audio. Covers audio manager, channel system, adapter pattern, event-based sound triggers, and volume/mute control.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jeremy Stover",
+        "email": "jeremy.ryan.stover@gmail.com"
+      },
+      "source": "./skills/blecsd-audio",
+      "homepage": "https://github.com/Kadajett/blECSd",
+      "repository": "https://github.com/blecsd/agent-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": "blecsd, audio, sound, music, sfx, terminal"
+    },
+    {
+      "name": "blecsd-game-skill",
+      "description": "Build terminal games with @blecsd/game. Covers the high-level game API, input actions, fixed timestep physics, game loop lifecycle, and widget creation for game development.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jeremy Stover",
+        "email": "jeremy.ryan.stover@gmail.com"
+      },
+      "source": "./skills/blecsd-game",
+      "homepage": "https://github.com/Kadajett/blECSd",
+      "repository": "https://github.com/blecsd/agent-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": "blecsd, game, gamedev, terminal, ecs, game-loop"
+    },
+    {
+      "name": "blecsd-media-skill",
+      "description": "Render images, GIFs, PNGs, and video in the terminal with @blecsd/media. Covers GIF/PNG parsing, ANSI rendering, image widgets, video playback, and W3M overlay.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jeremy Stover",
+        "email": "jeremy.ryan.stover@gmail.com"
+      },
+      "source": "./skills/blecsd-media",
+      "homepage": "https://github.com/Kadajett/blECSd",
+      "repository": "https://github.com/blecsd/agent-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": "blecsd, media, image, gif, png, video, terminal"
+    },
+    {
+      "name": "blecsd-tui-skill",
+      "description": "Best practices and module map for blECSd, a modern TypeScript terminal UI library built on ECS (bitecs). Use when building, reviewing, or refactoring blECSd apps, widgets, systems, or ECS/game-loop code.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jeremy Stover",
+        "email": "jeremy.ryan.stover@gmail.com"
+      },
+      "source": "./skills/blecsd-tui",
+      "homepage": "https://github.com/Kadajett/blECSd",
+      "repository": "https://github.com/blecsd/agent-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": "blecsd, terminal, tui, ecs, bitecs, typescript"
+    }
+  ]
+}

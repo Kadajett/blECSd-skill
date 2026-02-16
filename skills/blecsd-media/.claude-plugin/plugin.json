@@ -1,0 +1,14 @@
+{
+  "name": "blecsd-media-skill",
+  "description": "Render images, GIFs, PNGs, and video in the terminal with @blecsd/media. Covers GIF/PNG parsing, ANSI rendering, image widgets, video playback, and W3M overlay.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Jeremy Stover",
+    "email": "jeremy.ryan.stover@gmail.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Kadajett/blECSd",
+  "repository": "https://github.com/blecsd/agent-skills",
+  "keywords": "blecsd, media, image, gif, png, video, terminal",
+  "category": "development"
+}

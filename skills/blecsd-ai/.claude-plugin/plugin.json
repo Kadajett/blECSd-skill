@@ -1,0 +1,14 @@
+{
+  "name": "blecsd-ai-skill",
+  "description": "Build AI/LLM terminal interfaces with @blecsd/ai. Covers streaming conversation UIs, markdown rendering, token tracking, tool call visualization, and agent workflow displays.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Jeremy Stover",
+    "email": "jeremy.ryan.stover@gmail.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Kadajett/blECSd",
+  "repository": "https://github.com/blecsd/agent-skills",
+  "keywords": "blecsd, ai, llm, streaming, conversation, terminal",
+  "category": "development"
+}

@@ -273,6 +273,62 @@ describe('movement system', () => {
 });
 ```
 
+## ⚠️ Critical: renderSystem Does NOT Render Text Content
+
+The base `renderSystem` only renders **borders and backgrounds**. The `renderContent()` function is a no-op placeholder (see `src/systems/renderSystem.ts:341`). This means:
+- `setContent(world, eid, "text")` stores data but nothing appears on screen
+- `createTextEntity(world, { text: "Hello" })` creates an invisible text entity
+
+**All official examples use raw ANSI rendering** via `writeRaw()` from `blecsd/systems`. For TUI apps that need visible text, use:
+```typescript
+import { writeRaw, cursorHome, enterAlternateScreen, hideCursor, setOutputStream } from "blecsd/systems";
+import { clearScreen } from "blecsd";
+
+setOutputStream(process.stdout);
+enterAlternateScreen();
+hideCursor();
+
+// Render with ANSI escape codes
+writeRaw(`\x1b[${row};${col}H\x1b[38;2;${r};${g};${b}mHello blECSd!`);
+```
+
+## ⚠️ Critical: Dev Server Setup for TUI Apps
+
+**NEVER use `tsx watch` or `nodemon` for interactive TUI apps.** They steal or pipe stdin, breaking `process.stdin.setRawMode(true)`. Symptoms: keypress restarts app, ANSI escape codes echo on screen, arrow keys don't work.
+
+**Use this `dev.mjs` pattern instead:**
+```javascript
+import { spawn } from "node:child_process";
+import { watch } from "node:fs";
+let child = null, restarting = false;
+function start() {
+  child = spawn("npx", ["tsx", "src/index.ts"], {
+    stdio: "inherit",  // Child gets actual TTY
+    env: { ...process.env },
+  });
+  child.on("exit", (code) => {
+    child = null;
+    if (restarting) { restarting = false; start(); }
+    else process.exit(code || 0);
+  });
+}
+let debounce = null;
+watch("src", { recursive: true }, (_, f) => {
+  if (!f?.endsWith(".ts") || debounce) return;
+  debounce = setTimeout(() => { debounce = null; }, 500);
+  if (child) { restarting = true; child.kill("SIGTERM"); } else start();
+});
+start();
+```
+
+```json
+{ "scripts": { "dev": "node dev.mjs" } }
+```
+
+## ⚠️ Critical: Use Entity Factories, Not addEntity()
+
+`addEntity(world)` creates a bare entity with **zero components** — no Renderable, no Position, no Dimensions. It will be completely invisible with no error. Always use `createBoxEntity()`, `createTextEntity()`, or other factories from `blecsd/core`.
+
 ## Common Anti-Patterns
 
 1. **Using classes** — All code must be functional.
@@ -283,8 +339,9 @@ describe('movement system', () => {
 6. **Missing Zod validation at boundaries** — All config objects need Zod schemas.
 7. **Forgetting barrel exports** — Update the module's `index.ts` when adding exports.
 8. **Processing input outside INPUT phase** — All input goes through `inputSystem`.
-9. **Not using createApp()** — For new apps, prefer `createApp()` over manual pipeline setup.
-10. **Manual buffer setup when createApp suffices** — Only use `createRenderPipeline()` if you need custom control.
+9. **Using addEntity() for UI elements** — Use `createBoxEntity()` etc. Bare entities lack Renderable and are invisible.
+10. **Using tsx watch for TUI apps** — Use `dev.mjs` with `stdio: "inherit"` spawn. See warning above.
+11. **Expecting renderSystem to show text** — It only renders borders/backgrounds. Use `writeRaw()` for text.
 
 ## Module Ownership (Ambiguous Names)
 

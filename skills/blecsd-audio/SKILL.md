@@ -4,7 +4,7 @@ description: Add audio to blECSd terminal apps with @blecsd/audio. Covers audio 
 license: MIT
 metadata:
   author: blecsd
-  version: "1.0.0"
+  version: "2.0.0"
 ---
 
 # @blecsd/audio Package Skill
@@ -12,7 +12,7 @@ metadata:
 The `@blecsd/audio` package provides audio management for blECSd terminal applications. It uses an adapter pattern where blECSd manages state and the user provides the actual audio playback implementation. All blECSd functional programming rules apply.
 
 **Install:** `pnpm add @blecsd/audio`
-**Peer dependency:** `blecsd >= 0.6.0`
+**Peer dependency:** `blecsd >= 0.7.0`
 **Import:** `import { createAudioManager, AudioChannel } from '@blecsd/audio'`
 
 ## Core Concepts

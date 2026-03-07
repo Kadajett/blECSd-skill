@@ -4,7 +4,7 @@ description: Render images, GIFs, PNGs, and video in the terminal with @blecsd/m
 license: MIT
 metadata:
   author: blecsd
-  version: "1.0.0"
+  version: "2.0.0"
 ---
 
 # @blecsd/media Package Skill
@@ -12,7 +12,7 @@ metadata:
 The `@blecsd/media` package provides image parsing, rendering, and video playback for blECSd terminal applications. It includes complete GIF and PNG parsers, ANSI rendering to 256-color terminal, animated image widgets, video player integration (mpv/mplayer), and W3M overlay support.
 
 **Install:** `pnpm add @blecsd/media`
-**Peer dependency:** `blecsd >= 0.6.0`
+**Peer dependency:** `blecsd >= 0.7.0`
 
 ## Subpath Imports
 

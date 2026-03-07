@@ -1,7 +1,7 @@
 {
   "name": "blecsd-3d-skill",
   "description": "Render 3D graphics in the terminal with @blecsd/3d. Covers software rasterizer, 3D math (vec3/mat4), multiple backends (braille/sixel/kitty), OBJ loading, scene graphs, and camera systems.",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": {
     "name": "Jeremy Stover",
     "email": "jeremy.ryan.stover@gmail.com"

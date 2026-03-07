@@ -4,7 +4,7 @@ description: Build terminal games with @blecsd/game. Covers the high-level game 
 license: MIT
 metadata:
   author: blecsd
-  version: "1.0.0"
+  version: "2.0.0"
 ---
 
 # @blecsd/game Package Skill
@@ -12,7 +12,7 @@ metadata:
 The `@blecsd/game` package provides a high-level API for building terminal games with blECSd. It wraps the core ECS world, input system, and game loop into a simple `createGame()` factory. All blECSd functional programming rules apply.
 
 **Install:** `pnpm add @blecsd/game`
-**Peer dependency:** `blecsd >= 0.6.0`
+**Peer dependency:** `blecsd >= 0.7.0`
 **Import:** `import { createGame } from '@blecsd/game'`
 
 ## Quick Start

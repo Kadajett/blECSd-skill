@@ -1,7 +1,7 @@
 {
   "name": "blecsd-game-skill",
   "description": "Build terminal games with @blecsd/game. Covers the high-level game API, input actions, fixed timestep physics, game loop lifecycle, and widget creation for game development.",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": {
     "name": "Jeremy Stover",
     "email": "jeremy.ryan.stover@gmail.com"

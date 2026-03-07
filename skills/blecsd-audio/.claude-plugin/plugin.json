@@ -1,7 +1,7 @@
 {
   "name": "blecsd-audio-skill",
   "description": "Add audio to blECSd terminal apps with @blecsd/audio. Covers audio manager, channel system, adapter pattern, event-based sound triggers, and volume/mute control.",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": {
     "name": "Jeremy Stover",
     "email": "jeremy.ryan.stover@gmail.com"

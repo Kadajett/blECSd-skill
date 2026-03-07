@@ -4,7 +4,7 @@ description: Build AI/LLM terminal interfaces with @blecsd/ai. Covers streaming 
 license: MIT
 metadata:
   author: blecsd
-  version: "1.0.0"
+  version: "2.0.0"
 ---
 
 # @blecsd/ai Package Skill
@@ -12,7 +12,7 @@ metadata:
 The `@blecsd/ai` package provides terminal UI widgets for building AI/LLM interfaces. It includes five major widgets for conversations, streaming markdown, token tracking, tool call visualization, and agent workflow displays. All widgets follow blECSd's functional ECS architecture.
 
 **Install:** `pnpm add @blecsd/ai`
-**Peer dependency:** `blecsd >= 0.6.0`
+**Peer dependency:** `blecsd >= 0.7.0`
 **Import:** `import { conversation, streamingMarkdown, tokenTracker, toolUse, agentWorkflow } from '@blecsd/ai'`
 
 ## Architecture Rules

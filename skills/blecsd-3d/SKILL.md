@@ -4,7 +4,7 @@ description: Render 3D graphics in the terminal with @blecsd/3d. Covers software
 license: MIT
 metadata:
   author: blecsd
-  version: "1.0.0"
+  version: "2.0.0"
 ---
 
 # @blecsd/3d Package Skill
@@ -12,7 +12,7 @@ metadata:
 The `@blecsd/3d` package provides a complete 3D rendering pipeline for blECSd terminal applications. It includes a software rasterizer, 3D math library, multiple terminal rendering backends, OBJ model loading, scene graph system, and camera management. All blECSd functional programming rules apply.
 
 **Install:** `pnpm add @blecsd/3d`
-**Peer dependency:** `blecsd >= 0.6.0`
+**Peer dependency:** `blecsd >= 0.7.0`
 
 ## Subpath Imports
 
@@ -421,6 +421,35 @@ setInterval(() => {
   viewportOutputSystem(world);
 }, 1000 / 30);
 ```
+
+## Viewport3D Widget
+
+High-level widget that wraps the 3D rendering pipeline into a composable ECS entity:
+
+```typescript
+import { createViewport3D, addMeshToViewport, removeMeshFromViewport } from '@blecsd/3d';
+
+const viewport = createViewport3D(world, {
+  position: { x: 0, y: 0 },
+  dimensions: { width: 80, height: 24 },
+  backend: 'braille',  // 'braille' | 'halfblock' | 'sextant' | 'sixel' | 'kitty'
+  camera: {
+    fov: Math.PI / 4,
+    near: 0.1,
+    far: 100,
+    eye: [3, 3, 5],
+    target: [0, 0, 0],
+  },
+});
+
+// Add meshes to the viewport
+addMeshToViewport(world, viewport, meshEntity);
+
+// Remove meshes
+removeMeshFromViewport(world, viewport, meshEntity);
+```
+
+The viewport manages camera, framebuffer, backend selection, and mesh rendering as a single widget entity.
 
 ## Best Practices
 
